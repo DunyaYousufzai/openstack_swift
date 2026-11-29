@@ -30,11 +30,8 @@ sudo truncate -s 20GB /srv/swift-disk
 
 Creates a 20 GB empty file called `swift-disk`.
 
-We made one big file:
+We made one big file: /srv/swift-disk
 
-```text
-/srv/swift-disk
-```
 
 Swift will store its data inside that file.
 
