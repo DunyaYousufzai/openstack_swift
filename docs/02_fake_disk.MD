@@ -186,9 +186,30 @@ sudo chown -R ${USER}:${USER} /var/cache/swift*
 for x in {1..4}; do sudo chown -R ${USER}:${USER} /srv/$x/; done
 ```
 
-
-
 ## List
 ```bash
 ls -l /srv/
+```
+
+## Make the folders come back after a reboot
+We give Ubuntu a small rule file that says "at every startup, create these folders and give them to ubuntu". 
+Ubuntu has a built-in feature for this called tmpfiles.
+For Example: it works like a "Login Item". Something runs automatically every time the computer starts.
+It creates one small text file
+d = "make sure this directory exists", 
+0755 = normal permissions, then the owner and group (ubuntu). 
+The command prints the file back, with ${USER} already replaced by ubuntu.
+```bash
+cat << EOF | sudo tee /etc/tmpfiles.d/swift.conf
+d /var/cache/swift 0755 ${USER} ${USER} - -
+d /var/cache/swift2 0755 ${USER} ${USER} - -
+d /var/cache/swift3 0755 ${USER} ${USER} - -
+d /var/cache/swift4 0755 ${USER} ${USER} - -
+d /var/run/swift 0755 ${USER} ${USER} - -
+EOF
+```
+
+To undo: 
+```bash
+sudo rm /etc/tmpfiles.d/swift.conf
 ```
