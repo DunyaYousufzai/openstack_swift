@@ -30,6 +30,6 @@ If something breaks, we delete it and start over.
 
 
 ---
-***Author:** *Dunya Yousufzai*
+**Author:** *Dunya Yousufzai*
 
 **Project:** *OpenStack Swift — SAIO*

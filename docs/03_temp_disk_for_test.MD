@@ -25,7 +25,6 @@ Creates a 1 GB empty file.
 sudo mkfs.xfs /srv/swift-tmp
 ```
 
-Formats it as XFS.
 
 #### 3. Mount it on `/tmp`
 
@@ -33,7 +32,7 @@ Formats it as XFS.
 sudo mount -o loop,noatime /srv/swift-tmp /tmp
 ```
 
-Mounts it on `/tmp`.
+
 
 #### 4. Set the permissions for `/tmp`
 
@@ -49,7 +48,7 @@ Lets every user write there (normal for `/tmp`).
 echo "/srv/swift-tmp /tmp xfs loop,rw,noatime,attr2,inode64,noquota 0 0" | sudo tee -a /etc/fstab
 ```
 
-Adds it to the startup disk list, so it survives a reboot.
+So it survives a reboot.
 
 #### 6. Tell the system the list changed
 
