@@ -150,3 +150,45 @@ This only reads the file and changes nothing:
 ```bash
 cat /etc/fstab
 ```
+
+---
+
+## Create folders for the 4 fake nodes
+
+```bash
+sudo mkdir /mnt/sdb1/1 /mnt/sdb1/2 /mnt/sdb1/3 /mnt/sdb1/4
+```
+
+## Make me :blush (ubuntu) their owner
+```bash
+sudo chown ${USER}:${USER} /mnt/sdb1/*
+```
+
+## Create shortcuts /srv/1 … /srv/4 pointing to them
+```bash
+for x in {1..4}; do sudo ln -s /mnt/sdb1/$x /srv/$x; done
+```
+
+## Create 2 "drives" per node (sdb1, sdb5 …). The extra ones are used by erasure coding later.
+```bash
+sudo mkdir -p /srv/1/node/sdb1 /srv/1/node/sdb5 \
+              /srv/2/node/sdb2 /srv/2/node/sdb6 \
+              /srv/3/node/sdb3 /srv/3/node/sdb7 \
+              /srv/4/node/sdb4 /srv/4/node/sdb8
+```
+
+## Create folders where Swift keeps its running info and status
+```bash
+sudo mkdir -p /var/run/swift
+sudo mkdir -p /var/cache/swift /var/cache/swift2 /var/cache/swift3 /var/cache/swift4
+sudo chown -R ${USER}:${USER} /var/run/swift
+sudo chown -R ${USER}:${USER} /var/cache/swift*
+for x in {1..4}; do sudo chown -R ${USER}:${USER} /srv/$x/; done
+```
+
+
+
+## List
+```bash
+ls -l /srv/
+```
