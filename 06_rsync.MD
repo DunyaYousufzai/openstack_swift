@@ -1,6 +1,7 @@
 ### Set up rsync
 
 **rsync** is the program that copies files between the 4 fake nodes. When a copy goes missing, Swift's *replicator* uses rsync to send a fresh copy from a healthy node. We run rsync as a small **background service** that listens for these copy requests.
+**rsync**: remote sync (or remote synchronization).
 
 ### Inside the VM
 
