@@ -64,8 +64,3 @@ Remove the virtual environment:
 ```bash
 rm -rf ~/.venv
 ```
-
-
-```bash
-. $HOME/.venv/bin/activate
-```
