@@ -38,6 +38,18 @@ mkdir -p $HOME/logs
 
 Creates a `logs` folder where we'll save the test results.
 
+
+```bash
+pip install --ignore-installed pytest
+hash -r
+which -a pytest
+pytest --version
+pytest --help | grep -c "cov-report"
+```
+install pytest
+--ignore-installed makes pip install its own copy in the venv instead of saying "already satisfied" because of Ubuntu's copy. 
+hash -r makes the terminal forget the old location of pytest
+
 ```bash
 $HOME/swift/.unittests 2>&1 | tee $HOME/logs/17a-unittests.log | tail -20
 ```
@@ -54,4 +66,25 @@ At the end, we should see a summary like:
 
 ```text
 X passed, Y skipped
+```
+
+### Functional tests
+
+**What they do:** They talk to our running Swift through the real API (login, create containers, upload, download, delete, metadata, ACLs…). Swift must be running, and it is.
+
+⚠️ They first **delete everything** in the test accounts, so `mycontainer` and `hello.txt` will vanish.
+
+### Inside the VM
+
+```bash
+$HOME/swift/.functests 2>&1 | tee $HOME/logs/17b-functests.log | tail -20
+```
+
+Runs all the functional tests and saves the full output to a log file. The screen only shows the last 20 lines.
+
+
+The full results are saved here:
+
+```bash
+tail -30 ~/logs/17b-functests.log
 ```
