@@ -10,7 +10,7 @@ We keep the copy on **sdb3** and delete the ones on **sdb1** and **sdb2**.
 ### Inside the VM
 
 First, note the start time and stop the object replicators:
-This notes the start time (write it down for the log filter) and stops the 4 replicators. The status should say none are running.
+The status should say none are running.
 ```bash
 date
 swift-init object-replicator stop
@@ -58,7 +58,7 @@ Downloads the 1 GB file. The proxy has to fetch it from the one node that still 
 
 ---
 
-Compares the downloaded file's checksum with the original checksum from Step 18. You want to see `file1G.bin: OK`.
+Compares the downloaded file's checksum with the original checksum. We should see `file1G.bin: OK`.
 
 ```bash
 md5sum -c <(grep file1G ../checksums.txt)
