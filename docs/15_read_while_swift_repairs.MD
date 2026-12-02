@@ -1,6 +1,6 @@
 ## Read continuously while Swift repairs
 
-We need **two terminals**. Open a second Mac Terminal window or tab and enter the VM there with:
+We need **two terminals**. Open a second Mac Terminal window or tab and enter the VM there with.
 
 ```bash
 multipass shell swift
