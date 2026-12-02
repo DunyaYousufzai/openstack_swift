@@ -88,3 +88,44 @@ The full results are saved here:
 ```bash
 tail -30 ~/logs/17b-functests.log
 ```
+
+### Probe tests
+
+**What they do:**  They deliberately cause failures: they stop nodes, delete files, and corrupt data, then check that Swift repairs itself through replication. 
+
+⚠️ **Two warnings:**
+
+- Each test calls `resetswift` first, which **wipes all Swift data**. That's fine because nothing important is in there yet.
+- They need **all ~70 processes** running, not only the main ones. So we start the rest first.
+
+### Inside the VM
+
+```bash id="f8d3qa"
+swift-init rest start
+```
+Starts the helper programs: replicators, auditors, updaters, reconstructors, expirers, and so on. This is the `startrest` step.
+
+```bash id="6xq2pc"
+sleep 10
+```
+
+Waits 10 seconds so the helper programs have time to start.
+
+```bash id="a8w1rc"
+ps aux | grep -c "[s]wift-"
+```
+
+Counts the running Swift processes.
+
+### Run the probe tests
+
+```bash id="m5h7vt"
+$HOME/swift/.probetests 2>&1 | tee $HOME/logs/17c-probetests.log | tail -20
+```
+Runs the probe tests and saves the full output to `$HOME/logs/17c-probetests.log`.
+
+
+The full results are saved here:
+```bash id="n2k4vz"
+tail -30 ~/logs/17c-probetests.log
+```
