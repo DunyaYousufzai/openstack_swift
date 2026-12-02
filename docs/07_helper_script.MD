@@ -1,6 +1,6 @@
 ## Helper scripts and settings
 
-**The idea:** Swift ships small scripts for the SAIO. The three we'll use most are `startmain` (start everything), `resetswift` (**wipe everything and start fresh**), and `remakerings` (build the "map"). We copy them to `~/bin` and add a few settings to `~/.bashrc` so every new terminal knows where things are.
+Swift ships small scripts for the SAIO. The three we'll use most are `startmain` (start everything), `resetswift` (**wipe everything and start fresh**), and `remakerings` (build the "map"). We copy them to `~/bin` and add a few settings to `~/.bashrc` so every new terminal knows where things are.
 
 **Example:** It's like putting the remote control on our desk and telling the TV which room it's in.
 
