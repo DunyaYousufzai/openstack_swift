@@ -75,6 +75,18 @@ sudo journalctl --since "10 min ago" | grep -i "object-reconstructor" | tail -12
 cd ~/testdata/verify-ec && swift download ectest file100M.bin && md5sum -c <(grep file100M ../checksums.txt); cd ~
 ```
 
+---
+### Results
+
+- Fragments after the deletion: 4 (#0 sdb6, #1 sdb1, #2 sdb3, #3 sdb4)
+- Reads during the experiment: 41 OK, 0 FAIL (23:43:01 to 23:43:57)
+- Repair: from 23:43:13 to 23:43:14 (about 1 second)
+- Fragments after the repair: 6 again, #4 on sdb2 and #5 on sdb5 rebuilt at 23:43, the other four unchanged (23:37)
+- Reconstructor journal: reconstruction passes complete, no errors
+- Final download after the repair: `file100M.bin: OK`
+- Answer: with 2 of 6 fragments missing (exactly 4 left) the object stayed readable and was rebuilt automatically.
+
+--
 
 ### Notes
 
