@@ -29,7 +29,7 @@ Copies the SAIO settings folder to `/etc/swift`.
 ```bash
 sudo chown -R ${USER}:${USER} /etc/swift
 ```
-Makes `ubuntu` the owner of the Swift configuration files.
+Makes user the owner of the Swift configuration files.
 
 
 
@@ -43,12 +43,12 @@ Replaces the placeholder with your `<user-name>`
 ```bash
 ls /etc/swift
 ```
-Lists the Swift configuration files so we can check that they were copied.
+Lists the Swift configuration files.
 
 
 
 ```bash
-grep -r "<user-name>" /etc/swift ; echo "placeholders left: $?"
+grep -r "your-user-name" /etc/swift ; echo "placeholders left: $?"
 ```
 Searches for leftover placeholders. It should find **none** and print `placeholders left: 1` (`1` means "nothing found").
 
@@ -56,7 +56,7 @@ Searches for leftover placeholders. It should find **none** and print `placehold
 ```bash
 systemctl is-active memcached
 ```
-Checks that **memcached** (the login-token memory) is running. It should say `active`.
+Checks that **memcached** (the login-token memory) is running. It should be `active`.
 
 
 
