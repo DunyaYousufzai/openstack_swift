@@ -30,7 +30,7 @@ After this, `swift list` alone works without specifying the login details each t
 
 ---
 
-### 17a: Unit tests
+### Unit tests
 
 ```bash
 mkdir -p $HOME/logs
@@ -68,6 +68,8 @@ At the end, we should see a summary like:
 X passed, Y skipped
 ```
 
+---
+
 ### Functional tests
 
 **What they do:** They talk to our running Swift through the real API (login, create containers, upload, download, delete, metadata, ACLs…). Swift must be running, and it is.
@@ -88,6 +90,7 @@ The full results are saved here:
 ```bash
 tail -30 ~/logs/17b-functests.log
 ```
+---
 
 ### Probe tests
 
