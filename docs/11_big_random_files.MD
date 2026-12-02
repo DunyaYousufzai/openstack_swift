@@ -53,8 +53,9 @@ Lists the files and shows their sizes in a readable format.
 ```bash
 cd ~
 ```
-
 Returns to our home directory.
+
+
 ---
 
 ### To undo
