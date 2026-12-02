@@ -25,13 +25,6 @@ ls -l /etc/swift/*.ring.gz
 
 Lists the finished ring files. There should be **5** `.ring.gz` files.
 
-we see lines like:
-
-```text
-Device d0r1z1-127.0.0.1:6210/sdb1 ... got id 0
-Reassigned 3072 (300.00%) partitions. Balance is now 0.00
-```
-That's normal: **1024 slots × 3 copies = 3072** total partition assignments.
 
 ### To undo
 Just run `remakerings` again. It starts fresh each time.
