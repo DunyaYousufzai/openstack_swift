@@ -103,18 +103,18 @@ tail -30 ~/logs/17b-functests.log
 
 ### Inside the VM
 
-```bash id="f8d3qa"
+```bash
 swift-init rest start
 ```
 Starts the helper programs: replicators, auditors, updaters, reconstructors, expirers, and so on. This is the `startrest` step.
 
-```bash id="6xq2pc"
+```bash
 sleep 10
 ```
 
 Waits 10 seconds so the helper programs have time to start.
 
-```bash id="a8w1rc"
+```bash
 ps aux | grep -c "[s]wift-"
 ```
 
@@ -122,13 +122,13 @@ Counts the running Swift processes.
 
 ### Run the probe tests
 
-```bash id="m5h7vt"
+```bash
 $HOME/swift/.probetests 2>&1 | tee $HOME/logs/17c-probetests.log | tail -20
 ```
 Runs the probe tests and saves the full output to `$HOME/logs/17c-probetests.log`.
 
 
 The full results are saved here:
-```bash id="n2k4vz"
+```bash
 tail -30 ~/logs/17c-probetests.log
 ```
