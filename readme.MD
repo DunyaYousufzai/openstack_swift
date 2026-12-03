@@ -26,3 +26,10 @@ We can run the whole system on one computer. It pretends to be many servers:
 We don't install this directly on our laptop. We create a **"computer inside our computer"** running Linux, and install Swift there.
 
 If something breaks, we delete it and start over.
+
+
+
+---
+**Author:** *Dunya Yousufzai*
+
+**Project:** *OpenStack Swift — SAIO*
